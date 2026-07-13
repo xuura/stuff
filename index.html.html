@@ -1,0 +1,236 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GameVault</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI,Arial,sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#0b1118,#162330);
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    overflow:hidden;
+}
+
+.card{
+    width:520px;
+    background:rgba(30,40,55,.92);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:14px;
+    padding:35px;
+    box-shadow:0 20px 50px rgba(0,0,0,.5);
+    transition:opacity .8s;
+}
+
+h1{
+    font-size:30px;
+    margin-bottom:8px;
+}
+
+.sub{
+    color:#9fb4c8;
+    margin-bottom:25px;
+}
+
+.progress{
+    width:100%;
+    height:20px;
+    background:#253445;
+    border-radius:999px;
+    overflow:hidden;
+}
+
+.fill{
+    width:0%;
+    height:100%;
+    background:#4ea6ff;
+    transition:width .2s linear;
+}
+
+#status{
+    margin-top:18px;
+    color:#d3dbe3;
+}
+
+#result{
+    display:none;
+    text-align:center;
+    opacity:0;
+    transition:opacity .8s;
+}
+
+#result h2{
+    margin-bottom:25px;
+    font-size:30px;
+}
+
+pre{
+    text-align:left;
+    font-size:18px;
+    line-height:1.7;
+    white-space:pre-wrap;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="loader">
+
+<h1>GameVault</h1>
+<div class="sub">Secure Session Verification</div>
+
+<div class="progress">
+<div class="fill" id="fill"></div>
+</div>
+
+<p id="status">Authenticating session...</p>
+
+</div>
+
+<div class="card" id="result">
+
+<h2>System Analysis</h2>
+
+<pre id="stats"></pre>
+
+</div>
+
+<script>
+
+const fill=document.getElementById("fill");
+const status=document.getElementById("status");
+
+const loader=document.getElementById("loader");
+const result=document.getElementById("result");
+const stats=document.getElementById("stats");
+
+const messages=[
+"Authenticating session...",
+"Checking local files...",
+"Synchronizing profile...",
+"Checking installed games...",
+"Analyzing session...",
+"Finalizing..."
+];
+
+let percent=0;
+
+function setStatus(){
+
+if(percent<20)
+status.textContent=messages[0];
+
+else if(percent<40)
+status.textContent=messages[1];
+
+else if(percent<60)
+status.textContent=messages[2];
+
+else if(percent<80)
+status.textContent=messages[3];
+
+else if(percent<89)
+status.textContent=messages[4];
+
+else
+status.textContent=messages[5];
+
+}
+
+function random(min,max){
+return (Math.random()*(max-min)+min).toFixed(1);
+}
+
+const interval=setInterval(()=>{
+
+// Stay at 89% for a while.
+if(percent===89){
+
+clearInterval(interval);
+
+setTimeout(()=>{
+
+const finish=setInterval(()=>{
+
+percent++;
+
+fill.style.width=percent+"%";
+
+if(percent>=100){
+
+clearInterval(finish);
+
+setTimeout(showResult,1000);
+
+}
+
+},120);
+
+},5000);
+
+return;
+
+}
+
+percent++;
+
+fill.style.width=percent+"%";
+
+setStatus();
+
+},160);
+
+function showResult(){
+
+loader.style.opacity="0";
+
+setTimeout(()=>{
+
+loader.style.display="none";
+
+result.style.display="block";
+
+requestAnimationFrame(()=>{
+result.style.opacity="1";
+});
+
+stats.textContent=
+`Reaction Time: ${random(0.4,2.3)} seconds
+Thinking Time: ${random(0.0,0.3)} seconds
+
+━━━━━━━━━━━━━━━━━━━━━━
+
+Congratulations.
+
+You clicked first
+and asked questions later.
+
+━━━━━━━━━━━━━━━━━━━━━━
+
+No information was collected.
+No login was requested.
+
+Have a nice day.`;
+
+},800);
+
+}
+
+</script>
+
+</body>
+</html>
+```
